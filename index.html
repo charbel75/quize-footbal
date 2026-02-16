@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Football Quiz</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f4; }
+        h1 { text-align: center; color: #333; }
+        .quiz-container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .question { font-size: 18px; margin: 20px 0; }
+        .options { list-style-type: none; padding: 0; }
+        .options li { margin: 10px 0; }
+        button { padding: 10px 15px; border: none; border-radius: 5px; background-color: #28a745; color: white; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        .result { font-size: 20px; color: #333; display: none; }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>Football Quiz</h1>
+        <div class="question-container">
+            <div class="question">Who won the FIFA World Cup in 2018?</div>
+            <ul class="options">
+                <li><button onclick="checkAnswer('France')">France</button></li>
+                <li><button onclick="checkAnswer('Croatia')">Croatia</button></li>
+                <li><button onclick="checkAnswer('Germany')">Germany</button></li>
+                <li><button onclick="checkAnswer('Brazil')">Brazil</button></li>
+            </ul>
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+    <script>
+        function checkAnswer(answer) {
+            const resultDiv = document.getElementById('result');
+            if (answer === 'France') {
+                resultDiv.textContent = 'Correct! France won the World Cup in 2018.';
+            } else {
+                resultDiv.textContent = 'Wrong answer! Try again.';
+            }
+            resultDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
